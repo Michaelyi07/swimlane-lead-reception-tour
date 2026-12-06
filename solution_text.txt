@@ -1,0 +1,84 @@
+Public repo (anonymously retrievable): https://github.com/Michaelyi07/swimlane-lead-reception-tour
+Commit: f8b9af7d344d7e3d0dbf14b4e3cb804cf4af364b (pushed 2026-12-06; remote main SHA verified equal to local HEAD via ls-remote)
+
+## Deliverables (each named file is tracked in the repo, 18 files total)
+- diagram/swimlane.drawio — swimlane source, directly openable in draw.io: 5 lane bands, 14 steps (S1-S14), 2 XOR gateways, 1 timer event, 2 red rule-annotation text nodes
+- diagram/swimlane.png (6000x2160) and diagram/swimlane.pdf — rendered from the same single-source spec
+- tables/steps.xlsx — step table, 8 columns x 14 steps (步骤ID/步骤名称/岗位泳道/触发条件/输入/输出/关联规则/备注)
+- tables/status_enum.xlsx — sheet 状态枚举 (10 statuses) + sheet 线索状态流转表 (11 transitions with trigger/actor/guard)
+- rules/assignment_conflict_rules.md and rules/rules.json — assignment & conflict rules with step_id mapping
+- tests/test_verify.py, tests/checker.py — verification tests (15 tests, all parsing the real artifact files)
+- flow_spec.py, gen_drawio.py, gen_png_pdf.py, gen_tables.py — single-source generators (regenerate every artifact)
+- README.md — run & test instructions
+
+## Acceptance criteria mapping (AC quoted verbatim -> implementation -> test id -> real output)
+
+AC1 "泳道图至少 5 条岗位泳道、14 个步骤，含查重与去向两个排他网关"
+- 5 lane names verbatim: 访客或潜在客户、会员空间平台、招商、招商主管、前台.
+- 14 steps S1-S14 cover the order's main steps verbatim: S1 新线索进入（官网表单、小程序咨询、会员转介绍、活动报名、来电来访）→ S2 平台按企业名称与手机号查重 → G1 排他网关（新线索 / 合并到已有线索）→ S4 分配招商 → S5 首次响应 → S6 预约参观并生成访客预登记 → S7 前台准备接待（访客登记、带看会议室、讲解材料）→ S8 带看（标准路线与讲解要点）→ S9 招商填写参观记录（需求面积区间、计划入驻时间、意向等级 A/B/C、关注点）→ S10 3 个工作日内跟进 → G2 排他网关 → S11 进入报价（引用报价审批子流程）/ S12 继续培育 / S13 无效 / S14 流失（附原因）.
+- 2 XOR gateways: G1 查重排他网关, G2 去向排他网关.
+- Tests test_lanes_at_least_5_and_verbatim / test_steps_14 / test_xor_gateways_2_named_duplicate_and_disposition parse diagram/swimlane.drawio XML directly and assert counts (5, 14, 2) and verbatim names.
+
+AC2 "首次响应超时以定时事件表示，并写明提醒对象为招商主管"
+- Timer node T_first_response in the 招商主管 lane with text 首次响应超时（2 工作小时）→ 提醒对象：招商主管; dashed edge e09 from S5 首次响应 to T1.
+- Tests test_timer_event_notifies_bd_supervisor (asserts 招商主管 and 2 工作小时 present) and test_timer_edge_from_first_response_step.
+
+AC3 "线索状态枚举表包含 10 个状态，每条流转写明触发条件"
+- status_enum.xlsx sheet 状态枚举 lists exactly: 新线索、已分配、已联系、已预约、已参观、跟进中、进入报价、培育中、无效、流失 (10, verbatim from the order).
+- Sheet 线索状态流转表: 11 transitions, every row has non-empty 触发条件(trigger); the ->无效 and ->流失 guards require 附原因; the duplicate branch is recorded as 新线索→无效 with reason 重复线索（合并到已有线索）.
+- test_status_enum_10_verbatim_with_triggers and test_status_enum_xlsx_matches_json (the xlsx is re-read with openpyxl and compared row by row against status_enum.json).
+
+AC4 "分配规则与撞单规则各至少 2 条，并在图中对应步骤标注"
+- Assignment rules annotated at S4 分配招商: AR1 按行业分配（行业→招商负责池，负载最低者优先）; AR2 轮询分配（next_owner_index 顺序轮流派单）.
+- Conflict rules annotated at S3 合并到已有线索: CR1 同一企业已被他人跟进→招商主管裁定归属并留痕; CR2 两个招商同日认领同一线索→招商主管仲裁并留痕.
+- The rule IDs appear inside the S3/S4 node labels in the drawio XML AND as red annotation text nodes (style type=note) in the same lane; full text in rules/assignment_conflict_rules.md. test_rule_ids_annotated_in_diagram and test_rule_annotations_in_drawio_match_png assert both.
+- Every rule carries step_id; orphan rules fail closed. test_rules_have_step_ids_and_orphan_rejected injects a rule with step_id S99 and asserts it is rejected.
+
+## Code excerpt (fail-closed rule checker, tests/checker.py)
+
+def validate_rules(rules, step_ids):
+    errors = []
+    for kind, key in (("分配规则", "assignment_rules"), ("撞单规则", "conflict_rules")):
+        rs = rules.get(key, [])
+        if len(rs) < 2:
+            errors.append(f"{kind}数量不足：{len(rs)} < 2")
+        for r in rs:
+            sid = r.get("step_id")
+            if not sid:
+                errors.append(f"{kind} {r.get('id','?')} 缺少 step_id")
+            elif sid not in step_ids:
+                errors.append(f"{kind} {r['id']} 的 step_id={sid} 不存在于步骤清单（孤儿规则）")
+    return errors
+
+## Verification record (real commands, raw output, environment)
+
+Environment: Windows, Python 3.13.14 (isolated delivery venv), openpyxl 3.1.5, pillow 13.0.0, pytest 9.2.0.
+
+Command: python -m pytest -v
+Raw output (banner interpreter path shortened to python.exe; cachedir/rootdir lines omitted as they contain local paths):
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- python.exe
+configfile: pytest.ini
+collected 15 items
+tests/test_verify.py::test_lanes_at_least_5_and_verbatim PASSED
+tests/test_verify.py::test_steps_14 PASSED
+tests/test_verify.py::test_xor_gateways_2_named_duplicate_and_disposition PASSED
+tests/test_verify.py::test_timer_event_notifies_bd_supervisor PASSED
+tests/test_verify.py::test_timer_edge_from_first_response_step PASSED
+tests/test_verify.py::test_status_enum_10_verbatim_with_triggers PASSED
+tests/test_verify.py::test_status_enum_xlsx_matches_json PASSED
+tests/test_verify.py::test_rules_have_step_ids_and_orphan_rejected PASSED
+tests/test_verify.py::test_rule_ids_annotated_in_diagram PASSED
+tests/test_verify.py::test_rule_annotations_in_drawio_match_png PASSED
+tests/test_verify.py::test_deliverable_files_present PASSED
+tests/test_verify.py::test_steps_xlsx_8_columns_14_rows PASSED
+tests/test_verify.py::test_drawio_is_valid_xml_with_all_edges PASSED
+tests/test_verify.py::test_png_pdf_rendered_from_same_spec PASSED
+============================= 15 passed in 0.61s ==============================
+
+To regenerate artifacts from the single source flow_spec.py: run gen_drawio.py, gen_png_pdf.py, gen_tables.py, then pytest -v. The drawio XML, PNG, PDF and tables are all derived from the same coordinates and text, so the re-generated files match the committed ones.
+
+## Dependency stub note (S1-INT research & interview tool)
+Per the order's dependency clause, S1-INT outputs are stubbed: the AR1 industry-to-owner-pool mapping and the AR2 next_owner_index are reserved as configurable parameters; if interview minutes or SOP cards are provided later, the diagram will be revised accordingly with the revision source annotated. This stub note is in README.md and rules/assignment_conflict_rules.md.
+
+All data is fictional; no client name and no real personal or enterprise information appears anywhere in the repo.

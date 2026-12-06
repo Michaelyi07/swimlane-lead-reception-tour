@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-06T00:00:00.000Z" agent="flow_spec" version="24.0.0">
+  <diagram id="reception-swimlane" name="招商接待与参观流程泳道图（线索分配、带看到跟进）">
+    <mxGraphModel dx="1400" dy="900" grid="0" page="1" pageWidth="3000" pageHeight="1080">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="招商接待与参观流程泳道图（线索分配、带看到跟进）" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;type=title;" parent="1">
+          <mxGeometry x="0" y="0" width="3000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" value="访客或潜在客户" style="swimlane;horizontal=0;rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F5F5F5;type=lane;" parent="1">
+          <mxGeometry x="0" y="60" width="3000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="会员空间平台" style="swimlane;horizontal=0;rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F5F5F5;type=lane;" parent="1">
+          <mxGeometry x="0" y="200" width="3000" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="招商" style="swimlane;horizontal=0;rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F5F5F5;type=lane;" parent="1">
+          <mxGeometry x="0" y="400" width="3000" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="招商主管" style="swimlane;horizontal=0;rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F5F5F5;type=lane;" parent="1">
+          <mxGeometry x="0" y="760" width="3000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" value="前台" style="swimlane;horizontal=0;rounded=0;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#F5F5F5;type=lane;" parent="1">
+          <mxGeometry x="0" y="900" width="3000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="S1" value="&lt;b&gt;S1 新线索进入&lt;/b&gt;&lt;br/&gt;官网表单、小程序咨询、会员转介绍、活动报名、来电来访" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="220" y="90" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S2" value="&lt;b&gt;S2 平台按企业名称与手机号查重&lt;/b&gt;&lt;br/&gt;企业名称 + 手机号双键比对" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="500" y="235" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S3" value="&lt;b&gt;S3 合并到已有线索&lt;/b&gt;&lt;br/&gt;撞单规则 CR1/CR2 标注：归属裁定与留痕" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="860" y="215" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S4" value="&lt;b&gt;S4 分配招商&lt;/b&gt;&lt;br/&gt;标注：AR1 按行业 / AR2 轮询；撞单 CR1/CR2 由招商主管裁定归属" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="860" y="310" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S5" value="&lt;b&gt;S5 首次响应&lt;/b&gt;&lt;br/&gt;工作时间内 2 小时联系客户；超时触发 T1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="1400" y="430" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S6" value="&lt;b&gt;S6 预约参观并生成访客预登记&lt;/b&gt;&lt;br/&gt;登记到访时间与访客信息（虚构数据）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="1400" y="545" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S7" value="&lt;b&gt;S7 前台准备接待&lt;/b&gt;&lt;br/&gt;访客登记、带看会议室、讲解材料" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="1400" y="915" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S8" value="&lt;b&gt;S8 带看&lt;/b&gt;&lt;br/&gt;标准路线与讲解要点" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="1680" y="430" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S9" value="&lt;b&gt;S9 招商填写参观记录&lt;/b&gt;&lt;br/&gt;需求面积区间、计划入驻时间、意向等级 A/B/C、关注点" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="1940" y="430" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S10" value="&lt;b&gt;S10 3 个工作日内跟进&lt;/b&gt;&lt;br/&gt;跟进结果驱动去向判定" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="2220" y="430" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="S11" value="&lt;b&gt;S11 进入报价&lt;/b&gt;&lt;br/&gt;引用报价审批子流程" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="2540" y="430" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S12" value="&lt;b&gt;S12 继续培育&lt;/b&gt;&lt;br/&gt;定期触达后回 S10 跟进" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="2540" y="515" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S13" value="&lt;b&gt;S13 无效&lt;/b&gt;&lt;br/&gt;附原因（虚构示例）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="2540" y="600" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S14" value="&lt;b&gt;S14 流失&lt;/b&gt;&lt;br/&gt;附原因（虚构示例）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;type=step;" parent="1">
+          <mxGeometry x="2540" y="685" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="G1" value="&lt;b&gt;G1 查重排他网关&lt;/b&gt;&lt;br/&gt;新线索、合并到已有线索" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFE6CC;strokeColor=#D79B00;type=xor;" parent="1">
+          <mxGeometry x="770" y="255" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="G2" value="&lt;b&gt;G2 去向排他网关&lt;/b&gt;&lt;br/&gt;进入报价、继续培育、无效、流失" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFE6CC;strokeColor=#D79B00;type=xor;" parent="1">
+          <mxGeometry x="2440" y="450" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="T1" value="&lt;b&gt;T_first_response 定时事件&lt;/b&gt;&lt;br/&gt;首次响应超时（2 工作小时）→ 提醒对象：招商主管" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFF2CC;strokeColor=#D6B656;type=timer;" parent="1">
+          <mxGeometry x="1900" y="780" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ST" value="开始" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#D5E8D4;strokeColor=#82B366;type=start;" parent="1">
+          <mxGeometry x="140" y="110" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" value="并入已有线索跟进流程（不新建线索）" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#F8CECC;strokeColor=#B85450;type=end;" parent="1">
+          <mxGeometry x="1160" y="220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="E2" value="流程结束" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#F8CECC;strokeColor=#B85450;type=end;" parent="1">
+          <mxGeometry x="2820" y="560" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="N1" value="&lt;b&gt;S3 步骤标注 · 撞单规则&lt;/b&gt;&lt;br/&gt;CR1 同一企业已被他人跟进→招商主管裁定归属并留痕&lt;br/&gt;CR2 两个招商同日认领同一线索→招商主管仲裁并留痕" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#B03030;type=note;" parent="1">
+          <mxGeometry x="1450" y="215" width="560" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N2" value="&lt;b&gt;S4 步骤标注 · 分配规则&lt;/b&gt;&lt;br/&gt;AR1 按行业分配：行业→招商负责池，负载最低者优先&lt;br/&gt;AR2 轮询分配：next_owner_index 顺序轮流派单" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#B03030;type=note;" parent="1">
+          <mxGeometry x="1450" y="310" width="560" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e01" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="ST" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e02" value="渠道线索登记" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S1" target="S2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="135" />
+              <mxPoint x="470" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e03" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S2" target="G1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e04" value="合并到已有线索" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G1" target="S3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e05" value="新线索" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G1" target="S4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e06" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;dashed=1;strokeColor=#999999;" parent="1" source="S3" target="E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e07" value="归属确定" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S4" target="S5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="345" />
+              <mxPoint x="1250" y="475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e08" value="响应完成" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S5" target="S6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e09" value="超时（2 工作小时未响应）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;dashed=1;strokeColor=#999999;" parent="1" source="S5" target="T1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="500" />
+              <mxPoint x="1665" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="预约生效" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S6" target="S7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="585" />
+              <mxPoint x="1650" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="接待就绪" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S7" target="S8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="940" />
+              <mxPoint x="1690" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S8" target="S9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="记录归档" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S9" target="S10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S10" target="G2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="进入报价" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G2" target="S11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="继续培育" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G2" target="S12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2515" y="490" />
+              <mxPoint x="2515" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="培育后重新跟进" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;dashed=1;strokeColor=#999999;" parent="1" source="S12" target="S10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2380" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="无效" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G2" target="S13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2465" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="流失" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="G2" target="S14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2455" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S11" target="E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S13" target="E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;type=edge;" parent="1" source="S14" target="E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
